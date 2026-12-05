@@ -2,6 +2,7 @@ package com.sky.service;
 
 import com.sky.dto.OrdersPaymentDTO;
 import com.sky.dto.OrdersSubmitDTO;
+import com.sky.result.PageResult;
 import com.sky.vo.OrderPaymentVO;
 import com.sky.vo.OrderSubmitVO;
 //用户下单的功能
@@ -23,4 +24,12 @@ public interface OrderService {
     //用户催的那
 
     void reminder(Long id);
+
+
+    /*
+    订单历史查询
+
+
+     */
+    PageResult pageQueryUser(int page,int pagesize,Integer status);
 }

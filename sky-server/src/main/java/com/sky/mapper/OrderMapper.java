@@ -1,6 +1,8 @@
 package com.sky.mapper;
 
+import com.github.pagehelper.Page;
 import com.sky.dto.GoodsSalesDTO;
+import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.entity.Orders;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
@@ -44,4 +46,8 @@ public interface OrderMapper {
 //查看商品销量的排名
 
     List<GoodsSalesDTO> getSaleTop10(LocalDateTime beginTime, LocalDateTime endTime);
+
+    //按照分页查询排序订单
+    Page<Orders> pageQuery(OrdersPageQueryDTO ordersPageQueryDTO);
+
 }

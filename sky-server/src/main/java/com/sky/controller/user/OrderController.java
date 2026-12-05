@@ -2,6 +2,7 @@ package com.sky.controller.user;
 
 import com.sky.dto.OrdersPaymentDTO;
 import com.sky.dto.OrdersSubmitDTO;
+import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.OrderService;
 import com.sky.vo.OrderPaymentVO;
@@ -55,6 +56,18 @@ public class OrderController {
         return Result.success();
     }
 
+    /*
+
+     历史订单的查询
+     订单状态 1待付款 2待接单 3已接单 4派送中 5已完成 6已取消
+     */
+    @GetMapping("/historyOrder")
+    @ApiOperation("查询历史订单")
+    public Result<PageResult> historOrder(int page,int pagesize ,Integer status ){
+        PageResult pageResult=orderService.pageQueryUser(page,pagesize,status);
+        return Result.success(pageResult);
+
+    }
 
 
 
