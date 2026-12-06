@@ -214,7 +214,7 @@ public class OrderServiceImpl implements OrderService {
     /*
     用户端的历史查询分类
      */
-    public PageResult pageQuery4User(int pageNum, int pageSize, Integer status) {
+    public PageResult pageQueryUser(int pageNum, int pageSize, Integer status) {
         //分页
         PageHelper.startPage(pageNum,pageSize);
 
@@ -239,6 +239,23 @@ public class OrderServiceImpl implements OrderService {
             }
         }
         return new PageResult(page.getTotal(),list);
+
+    }
+
+    /*
+    订单详情查询
+     */
+    public OrderVO details(Long id){
+        //根据订单查询
+        Orders orders=orderMapper.getById(id);
+
+        List<OrderDetail> orderDetailList =orderDetailMapper.getByOrderId(orders.getId());
+        //返回订单细节
+        OrderVO orderVO=new OrderVO();
+        BeanUtils.copyProperties(orders,orderVO);
+        orderVO.setOrderDetailList(orderDetailList);
+        return orderVO;
+
 
     }
 

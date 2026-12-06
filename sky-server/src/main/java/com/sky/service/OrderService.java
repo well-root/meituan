@@ -5,6 +5,7 @@ import com.sky.dto.OrdersSubmitDTO;
 import com.sky.result.PageResult;
 import com.sky.vo.OrderPaymentVO;
 import com.sky.vo.OrderSubmitVO;
+import com.sky.vo.OrderVO;
 //用户下单的功能
 
 public interface OrderService {
@@ -32,4 +33,11 @@ public interface OrderService {
 
      */
     PageResult pageQueryUser(int page,int pagesize,Integer status);
+
+    /*
+    订单详情查询
+
+     */
+    OrderVO details(Long id);
+
 }

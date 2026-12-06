@@ -7,6 +7,7 @@ import com.sky.result.Result;
 import com.sky.service.OrderService;
 import com.sky.vo.OrderPaymentVO;
 import com.sky.vo.OrderSubmitVO;
+import com.sky.vo.OrderVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -66,6 +67,19 @@ public class OrderController {
     public Result<PageResult> historOrder(int page,int pagesize ,Integer status ){
         PageResult pageResult=orderService.pageQueryUser(page,pagesize,status);
         return Result.success(pageResult);
+
+    }
+
+    /*
+    查询的接口
+     */
+    @GetMapping("/orderDtails/{order}")
+    @ApiOperation("查询订单的接口")
+    public Result<OrderVO> detalis(@PathVariable("id")Long id, @PathVariable String order){
+        OrderVO orderVO=orderService.details(id);
+        return Result.success(orderVO);
+
+
 
     }
 

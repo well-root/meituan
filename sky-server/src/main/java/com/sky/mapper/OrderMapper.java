@@ -27,7 +27,6 @@ public interface OrderMapper {
 
     /**
      * 修改订单信息
-     * @param orders
      */
     void update(Orders orders);
 
@@ -43,11 +42,16 @@ public interface OrderMapper {
 //查询订单数量的方法
 
     Integer countByMap(Map map);
-//查看商品销量的排名
+//查看商品销量的排名 查看商品的top10 的接口调用
 
-    List<GoodsSalesDTO> getSaleTop10(LocalDateTime beginTime, LocalDateTime endTime);
 
     //按照分页查询排序订单
     Page<Orders> pageQuery(OrdersPageQueryDTO ordersPageQueryDTO);
 
+    /*
+    c查询订单细节
+
+     */
+    @Select("select * from order where id=#{id}")
+    Orders getByid(Long id);
 }
