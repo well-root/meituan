@@ -45,4 +45,10 @@ public interface OrderService {
      */
     void UserCancelById (Long id) throws Exception;
 
+    /*
+    再来一旦
+     */
+
+    void repetition(Long id);
+
 }

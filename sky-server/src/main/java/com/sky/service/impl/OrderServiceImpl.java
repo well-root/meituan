@@ -36,6 +36,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -300,6 +301,30 @@ public class OrderServiceImpl implements OrderService {
         orders.setCancelReason("用户取消");
         orders.setCancelTime(LocalDateTime.now());
         orderMapper.update(orders);
+    }
+
+    /*
+    再来一单
+     */
+    public void repetition(Long id){
+        //查询用户id
+        Long userid=BaseContext.getCurrentId();
+
+        //查询细节
+        List<OrderDetail> orderDetailsList=orderDetailMapper.getByOrderId(id);
+
+        //转化为购物车
+        List<ShoppingCart> shoppingCartList=orderDetailsList.stream().map(x->
+        {
+            ShoppingCart shoppingCart=new ShoppingCart();
+            //加入购物车
+            BeanUtils.copyProperties(x,shoppingCart,"id");
+            shoppingCart.setUserId(userid);
+            shoppingCart.setCreateTime(LocalDateTime.now());
+            return shoppingCart;
+        }).collect(Collectors.toList());
+//加入数据库
+        shoppingCartMapper.insertBatch(shoppingCartList);
     }
 
 
