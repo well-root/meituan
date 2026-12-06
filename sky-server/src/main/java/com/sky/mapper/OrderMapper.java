@@ -53,5 +53,12 @@ public interface OrderMapper {
     //按照分页查询排序订单
     Page<Orders> pageQuery(OrdersPageQueryDTO ordersPageQueryDTO);
 
+    //查询各个状态得订单
+    @Select("select count(id) from orders where status=#{status}")
+    Integer countStatus(Integer status);
+
+
+
+
 
 }
