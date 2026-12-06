@@ -53,10 +53,5 @@ public interface OrderMapper {
     //按照分页查询排序订单
     Page<Orders> pageQuery(OrdersPageQueryDTO ordersPageQueryDTO);
 
-    /*
-    c查询订单细节
 
-     */
-    @Select("select * from order where id=#{id}")
-    Orders getByid(Long id);
 }

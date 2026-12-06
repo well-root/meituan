@@ -40,4 +40,9 @@ public interface OrderService {
      */
     OrderVO details(Long id);
 
+    /*
+    用户的订单取消
+     */
+    void UserCancelById (Long id) throws Exception;
+
 }
