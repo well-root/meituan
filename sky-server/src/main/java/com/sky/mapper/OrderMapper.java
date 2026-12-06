@@ -5,6 +5,7 @@ import com.sky.dto.GoodsSalesDTO;
 import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.entity.Orders;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 
 import java.time.LocalDateTime;
@@ -43,6 +44,10 @@ public interface OrderMapper {
 
     Integer countByMap(Map map);
 //查看商品销量的排名 查看商品的top10 的接口调用
+    List<GoodsSalesDTO> getSalesTop10(
+            @Param("begin") LocalDateTime begintime,
+            @Param("end") LocalDateTime endTime
+    );
 
 
     //按照分页查询排序订单

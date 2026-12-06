@@ -246,8 +246,13 @@ public class OrderServiceImpl implements OrderService {
     订单详情查询
      */
     public OrderVO details(Long id){
+
         //根据订单查询
         Orders orders=orderMapper.getById(id);
+        Long currentUserId=BaseContext.getCurrentId();
+        if(orders==null || currentUserId==null||!currentUserId.equals(orders.getUserId())){
+            throw new OrderBusinessException(MessageConstant.ORDER_NOT_FOUND);
+        }
 
         List<OrderDetail> orderDetailList =orderDetailMapper.getByOrderId(orders.getId());
         //返回订单细节

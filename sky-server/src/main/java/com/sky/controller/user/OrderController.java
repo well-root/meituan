@@ -73,9 +73,9 @@ public class OrderController {
     /*
     查询的接口
      */
-    @GetMapping("/orderDtails/{order}")
+    @GetMapping("/orderDtails/{id}")
     @ApiOperation("查询订单的接口")
-    public Result<OrderVO> detalis(@PathVariable("id")Long id, @PathVariable String order){
+    public Result<OrderVO> detalis(@PathVariable("id")Long id){
         OrderVO orderVO=orderService.details(id);
         return Result.success(orderVO);
 
