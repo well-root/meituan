@@ -7,10 +7,7 @@ import com.github.pagehelper.PageHelper;
 import com.sky.WebSocket.WebSocketServer;
 import com.sky.constant.MessageConstant;
 import com.sky.context.BaseContext;
-import com.sky.dto.OrdersConfirmDTO;
-import com.sky.dto.OrdersPageQueryDTO;
-import com.sky.dto.OrdersPaymentDTO;
-import com.sky.dto.OrdersSubmitDTO;
+import com.sky.dto.*;
 import com.sky.entity.*;
 import com.sky.exception.AddressBookBusinessException;
 import com.sky.exception.OrderBusinessException;
@@ -412,6 +409,65 @@ public class OrderServiceImpl implements OrderService {
                 .build();
 
         orderMapper.update(orders);
+    }
+
+    public void rejection(OrdersRejectionDTO ordersRejectionDTO) throws Exception{
+        //根据订单查询
+        Orders ordersDB=orderMapper.getById(ordersRejectionDTO.getId());
+        //检查状态
+        if (ordersDB==null|| !ordersDB.getStatus().equals(Orders.TO_BE_CONFIRMED)){
+            throw new OrderBusinessException(MessageConstant.ORDER_NOT_FOUND);
+        }
+        //支付状态
+        Integer payment=ordersDB.getPayStatus();
+        if(payment==Orders.PAID){
+            String refund=weChatPayUtil.refund(
+                    ordersDB.getNumber(),
+                    ordersDB.getNumber(),
+                    new BigDecimal(0.01),
+                    new BigDecimal(0.01)
+            );
+            log.info("申请退款：{}", refund);
+
+        }
+        //修改记录
+        Orders orders=new Orders();
+        orders.setStatus(Orders.CANCELLED);
+        orders.setRejectionReason(ordersRejectionDTO.getRejectionReason());
+        orders.setCancelTime(LocalDateTime.now());
+
+        orderMapper.update(orders);
+
+
+    }
+
+    public void cancel(OrdersCancelDTO ordersCancelDTO) throws Exception{
+        //查询订单状态
+        Orders ordersDB =orderMapper.getById(ordersCancelDTO.getId());
+
+        //检查支付状态
+        Integer payment=ordersDB.getPayStatus();
+        if (payment== Orders.PAID){
+            String refund=weChatPayUtil.refund(
+                    ordersDB.getNumber(),
+                    ordersDB.getNumber(),
+                    new BigDecimal(0.01),
+                    new BigDecimal(0.01)
+            );
+            log.info("申请退款:{}",refund);
+
+        }
+
+        //修改订单
+        Orders orders=new Orders();
+        orders.setId(ordersCancelDTO.getId());
+        orders.setStatus(Orders.CANCELLED);
+        orders.setCancelReason(ordersCancelDTO.getCancelReason());
+        orders.setCancelTime(LocalDateTime.now());
+
+        orderMapper.update(orders);
+
+
     }
 
 
