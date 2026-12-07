@@ -87,6 +87,23 @@ public class OrderController {
 
     }
 
+    @PutMapping("/delivery/{id}")
+    @ApiOperation("派送")
+    public Result delivery(@PathVariable("id") Long id){
+        orderService.delivery(id);
+        return Result.success();
+
+    }
+
+
+    @PutMapping("/complete/{id}")
+    @ApiOperation("完成订单")
+    public Result complete(@PathVariable("id") Long id){
+        orderService.complete(id);
+        return Result.success();
+
+    }
+
 
 }
 

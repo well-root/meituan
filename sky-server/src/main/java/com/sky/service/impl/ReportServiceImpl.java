@@ -166,7 +166,7 @@ public class ReportServiceImpl implements ReportService {
         LocalDateTime beginTime=LocalDateTime.of(begin,LocalTime.MIN);
         LocalDateTime endTime=LocalDateTime.of(end,LocalTime.MAX);
 
-        List<GoodsSalesDTO> goodsSalesDTOList=orderMapper.getSaleTop10(beginTime,endTime);
+        List<GoodsSalesDTO> goodsSalesDTOList=orderMapper.getSalesTop10(beginTime,endTime);
 
         String nameList = StringUtils.join(goodsSalesDTOList.stream().map(GoodsSalesDTO::getName).collect(Collectors.toList()),",");
         String numberList = StringUtils.join(goodsSalesDTOList.stream().map(GoodsSalesDTO::getNumber).collect(Collectors.toList()),",");

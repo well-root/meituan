@@ -432,6 +432,7 @@ public class OrderServiceImpl implements OrderService {
         }
         //修改记录
         Orders orders=new Orders();
+        orders.setId(ordersDB.getId());
         orders.setStatus(Orders.CANCELLED);
         orders.setRejectionReason(ordersRejectionDTO.getRejectionReason());
         orders.setCancelTime(LocalDateTime.now());
@@ -467,6 +468,40 @@ public class OrderServiceImpl implements OrderService {
 
         orderMapper.update(orders);
 
+
+    }
+
+    public void delivery(Long id ){
+        Orders ordersDB=orderMapper.getById(id);
+
+        //查询订单
+        if(ordersDB==null|| !ordersDB.getStatus().equals(Orders.CONFIRMED)){
+            throw new OrderBusinessException(MessageConstant.ORDER_NOT_FOUND);
+        }
+
+        Orders orders=new Orders();
+        orders.setId(ordersDB.getId());
+        orders.setStatus(Orders.DELIVERY_IN_PROGRESS);
+
+        orderMapper.update(orders);
+
+
+    }
+
+    public void complete(Long id){
+        Orders ordersDB=orderMapper.getById(id);
+
+        //订单查询
+        if(ordersDB==null||!ordersDB.getStatus().equals(Orders.DELIVERY_IN_PROGRESS)){
+            throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+        }
+
+        Orders orders=new Orders();
+        orders.setId(ordersDB.getId());
+        orders.setStatus(Orders.COMPLETED);
+        orders.setOrderTime(LocalDateTime.now());
+
+        orderMapper.update(orders);
 
     }
 
